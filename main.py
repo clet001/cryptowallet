@@ -31,3 +31,8 @@ async def get_wallet(wallet_id: str):
 @app.get("/wallets", response_model=list[WalletOutput])
 async def list_wallets(limit: int = 20, offset: int = 0):
     return await Wallet.aget.all(limit=limit, offset=offset)
+
+@app.delete("/wallets/{wallet_id}")
+async def delete_wallet(wallet_id: str):
+    await Wallet.delete_or_404(wallet_id=wallet_id)
+    return {"deleted": True}
