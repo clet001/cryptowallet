@@ -2,7 +2,6 @@
 
 from lenapi_bootstrap import create_app
 
-# LenAPI discovers this project's settings and namespace before loading models.
 app = create_app()
 
 from app.models import Wallet
